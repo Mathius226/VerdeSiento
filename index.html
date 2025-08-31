@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VerdeSiento.com</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/Logo2.png">
+
+
+</head>
+<body>
+  <!-- Difuminados laterales -->
+  <div class="borde-lateral-izquierdo"></div>
+  <div class="borde-lateral-derecho"></div>
+   
+  <!-- Barra de navegación fija -->
+  <nav class="barra-superior">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#seccion1">Nosotros</a></li>
+      <li><a href="#seccion2">Servicios</a></li>
+      <li><a href="#seccion3">Muestra</a></li>
+      <li><a href="#seccion4">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Imagen inicial como sección -->
+  <section class="imagen-seccion seccion-inicio" id="inicio">
+    <img src="img/incio.png" alt="Imagen de fondo" class="fondo" />
+    <div class="contenido-superpuesto">
+      <object data="img/logo_verdesiento.svg" type="image/svg+xml" class="logo-real"></object>
+      <p class="texto-bajo-logo">Reconecta con la tierra, vibra con la vida</p>
+    </div>
+    <div class="degradado-blanco"></div>
+  </section>
+
+  <!-- Sección 1 -->
+  <section class="seccion fondo-claro" id="seccion1">
+  <div class="contenedor-info">
+    <div class="bloque tarjeta">
+      <h2>¿Quiénes somos?</h2>
+      <p>
+        Somos una iniciativa que busca reconectar a las personas con la naturaleza a través de experiencias conscientes, sostenibles y transformadoras. Nuestro propósito es vibrar con la vida en armonía con la tierra.
+      </p>
+    </div>
+    <div class="bloque tarjeta">
+      <h2>¿Qué ofrecemos?</h2>
+      <p>
+        Talleres vivenciales, productos naturales, experiencias de reconexión con la tierra, y espacios de aprendizaje para cultivar bienestar físico, emocional y ambiental.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Sección 2 -->
+<section class="seccion fondo-degradado" id="seccion2">
+  <div class="contenido-seccion">
+
+    <!-- Título centrado arriba -->
+    <div class="texto-servicios-global">
+      <h2>Nuestros Servicios</h2>
+      <p>Conectamos bienestar, naturaleza y transformación</p>
+    </div>
+
+    <!-- Contenedor de tarjetas y descripción -->
+    <div class="contenedor-servicios-flex">
+      <!-- Lista de servicios a la izquierda -->
+      <div class="lista-servicios">
+        <div class="tarjeta servicio" data-servicio="1">
+          <h3>Talleres de Reconexión</h3>
+        </div>
+        <div class="tarjeta servicio" data-servicio="2">
+          <h3>Plantas Medicinales</h3>
+        </div>
+        <div class="tarjeta servicio" data-servicio="3">
+          <h3>Bioconstrucción</h3>
+        </div>
+        <div class="tarjeta servicio" data-servicio="4">
+          <h3>Refugio</h3>
+        </div>
+        <div class="tarjeta servicio" data-servicio="5">
+          <h3>Asesorías en Finca</h3>
+        </div>
+      </div>
+
+      <!-- Tarjeta de descripción a la derecha -->
+      <div class="tarjeta-descripcion grande">
+        <h3 id="titulo-descripcion">Selecciona un servicio</h3>
+        <p id="contenido-descripcion">
+          Aquí aparecerá la descripción del servicio que selecciones.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Sección 3 -->
+<section class="reels-section"  id="seccion3">
+  <div class="reels-content">
+    <h2>Lo que hacemos se siente 🌿</h2>
+    <p>Mira cómo llevamos a la acción nuestro compromiso con la tierra.</p>
+
+    <div class="reel-wrapper">
+      <blockquote 
+        class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/tv/CgcEx9al8WK/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        data-instgrm-version="14"
+        style="background:#ffffff; border:0; margin: 0 auto; max-width: 540px; width:100%; min-height: 400px;">
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Sección 4: Formulario de contacto -->
+
+   
+  <section class="seccion-formulario" id="seccion4">
+
+  <div class="contenedor-formulario">
+    <h2>Conversemos sobre tu experiencia</h2>
+
+    <form id="formulario-contacto">
+  <label for="nombre">Nombre</label>
+  <input type="text" id="nombre" name="nombre" placeholder="Ej: Mateo Uribe" required>
+
+  <label for="email">Correo electrónico</label>
+  <input type="email" id="email" name="email" placeholder="Ej: mateo123@gmail.com" required>
+
+  <label for="telefono">Teléfono</label>
+  <input type="tel" id="telefono" name="telefono" placeholder="Ej: 310456789">
+
+  <label for="servicio">Servicio de interés</label>
+  <select id="servicio" name="servicio" required class="select-personalizado">
+    <option value="">Selecciona una opción</option>
+    <option value="producto">Talleres de Reconexión</option>
+    <option value="taller">Plantas Medicinales</option>
+    <option value="asesoria">Bioconstrucción</option>
+    <option value="huerta">Refugio</option>
+    <option value="huerta">Asesorías en Finca</option>
+  </select>
+
+  <label for="mensaje">Mensaje</label>
+  <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí tus preguntas o comentarios..."></textarea>
+
+  <button type="submit">Enviar</button>
+</form>
+ 
+  </div>
+</section>
+
+
+  <!-- Imagen final como sección -->
+<section class="imagen-seccion seccion-final" id="final">
+  <img src="img/final.png" alt="Imagen final" class="fondo" />
+  <div class="degradado-negro-final"></div>
+
+  <div class="contenido-final">
+    <p class="mensaje-final">
+      Gracias por recorrer este espacio con nosotros.<br>
+      ¡Acompáñanos también en nuestras redes!
+    </p>
+    <div class="redes-final">
+      <a href="https://www.instagram.com/verdesiento?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="icono-red">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/573001112233" target="_blank" class="icono-red">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://www.facebook.com/tu_usuario" target="_blank" class="icono-red">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  <script src="javascript.js"></script>
+  <script async src="//www.instagram.com/embed.js"></script>
+ <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const secciones = document.querySelectorAll("section[id]");
+    const enlaces = document.querySelectorAll(".barra-superior a");
+
+    const options = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.5,
+    };
+
+    const observer = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          const id = entrada.target.getAttribute("id");
+          enlaces.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${id}`) {
+              link.classList.add("active");
+            }
+          });
+        }
+      });
+    }, options);
+
+    secciones.forEach((seccion) => {
+      observer.observe(seccion);
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const formulario = document.getElementById("formulario-contacto");
+    const mensaje = document.getElementById("mensaje-enviado");
+
+    formulario.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Mostrar el mensaje
+      mensaje.classList.remove("oculto");
+      mensaje.classList.add("mostrar");
+
+      // Ocultar después de 3.5 segundos
+      setTimeout(() => {
+        mensaje.classList.remove("mostrar");
+        setTimeout(() => mensaje.classList.add("oculto"), 500);
+      }, 3500);
+
+      // Limpiar el formulario
+      formulario.reset();
+    });
+  });
+</script>
+ <!-- Mensaje emergente -->
+  <div id="mensaje-enviado" class="mensaje-exito oculto">
+   ¡Gracias por tu mensaje!
+  </div>
+
+<audio id="hover-sound" src="sounds/hover.mp3" preload="auto"></audio>
+<audio id="click-sound" src="sounds/click.mp3" preload="auto"></audio>
+<script>
+  const hoverSound = document.getElementById("hover-sound");
+  const clickSound = document.getElementById("click-sound");
+
+  const botones = document.querySelectorAll("button, a, .tarjeta");
+
+  botones.forEach((boton) => {
+    boton.addEventListener("mouseenter", () => {
+      hoverSound.currentTime = 0;
+      hoverSound.play();
+    });
+
+    boton.addEventListener("click", () => {
+      clickSound.currentTime = 0;
+      clickSound.play();
+    });
+  });
+</script>
+
+
+
+
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,769 @@
+@font-face {
+  font-family: 'MiFuente';
+  src: url('./fonts/Edu_SA_Hand/static/EduSAHand-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fondo base */
+body {
+  font-family: 'MiFuente', cursive;
+  background-color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Secciones estándar */
+.seccion {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Cambiado de center a flex-start */
+  text-align: center;
+  padding-top: 40px; /* Puedes ajustar esto */
+  
+}
+
+
+/* Fondo claro */
+.fondo-claro {
+  background-color: white;
+}
+
+
+/* Fondo verde pastel */
+.fondo-verde {
+  background-color: linear-gradient(to bottom, #20ec61, #ffffff);
+  color: #222;;
+}
+
+/* Imagen como sección */
+.imagen-seccion {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.imagen-seccion img.fondo {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Contenido centrado encima de imagen */
+.contenido-superpuesto {
+  position: absolute;
+  top: 32%; /* Puedes ajustar entre 40-50 según lo que quieras subir o bajar */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  color: #5a9838;
+}
+
+.logo-real {
+  width: 360px;
+  max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* centra horizontalmente */
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.9));
+  animation: fadeUp 2.6s ease-out forwards;
+}
+
+
+
+.texto-bajo-logo {
+  font-family: 'Mifuente', cursive; /* o la que hayas elegido */
+  font-size: 22px;
+  color: white;
+  margin-top: -122px;
+
+  /* Sombra más intensa y nítida */
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 1),     /* sombra principal bien oscura */
+    0px 0px 8px rgba(0, 0, 0, 0.7);   /* halo suave adicional */
+  opacity: 0;
+  animation: fadeUp 3.8s ease-out forwards;
+  animation-delay: 0.7s; /* aparece después del logo */  
+}
+
+
+
+/* Difuminado entre imagen inicial y contenido */
+.degradado-blanco {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, white 100%);
+  z-index: 2;
+}
+
+/* Difuminados laterales */
+.borde-lateral-izquierdo,
+.borde-lateral-derecho {
+  position: fixed;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.borde-lateral-izquierdo {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.15), transparent);
+}
+
+.borde-lateral-derecho {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.15), transparent);
+}
+
+/* Difuminado oscuro final encima de imagen */
+.degradado-negro-final {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 400px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+/* Barra de navegación */
+.barra-superior {
+   position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.85); /* Fondo translúcido */
+  backdrop-filter: blur(3px); /* Difuminado de fondo */
+  padding: 10px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.barra-superior ul {
+  display: flex;
+  list-style: none;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+}
+
+.barra-superior a {
+  text-decoration: none;
+  color: #252424;
+  font-weight: 500;
+  transition: color 0.4s ease;
+}
+
+.barra-superior a:hover {
+  color: #13bb5c;
+}
+formulario-contacto {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffffcc;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulario-contacto label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.formulario-contacto button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #d64040;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.formulario-contacto button:hover {
+  background-color: #ffffff;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.contenedor-info {
+  max-width: 1000px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 30px;
+  text-align: left;
+}
+
+.bloque h2 {
+  font-size: 32px;
+  color: #13bb5c;
+  margin-bottom: 10px;
+}
+
+.bloque p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.6;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap');
+
+.contenedor-info {
+  max-width: 1100px;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+  padding: 30px 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px 40px;
+  max-width: 800px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+}
+
+.tarjeta h2 {
+  font-family: 'MiFuente', cursive;
+  font-weight: 600;
+  font-size: 28px;
+  color: #5a9838;
+  text-align: center;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta p {
+  font-family: 'MiFuente', cursive;
+  font-size: 18px;
+  color: #444;
+  text-align: center;
+  line-height: 1.6;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo de la sección */
+.contenido-seccion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+
+
+/* Contenedor flexible para tarjetas y descripción */
+.contenedor-servicios-flex {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 5%;
+  flex-wrap: nowrap;
+}
+
+/* Lista lateral de servicios */
+.lista-servicios {
+  display: flex;
+  flex-direction: column;
+  gap: 33.25px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 320px; /* Limita el ancho para que no crezca */
+  padding-left: 20px; /* nuevo */
+  font-family: 'MiFuente', cursive;
+}
+
+.tarjeta.servicio {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.tarjeta.servicio.activa {
+  border: 2px solid #5a9838;
+  box-shadow: 0 0 15px rgba(19, 187, 92, 0.5);
+}
+
+
+.tarjeta.servicio:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta.servicio h3 {
+  font-size: 1.1rem;
+  color: #5a9838;
+}
+
+/* Tarjeta grande a la derecha */
+.tarjeta-descripcion {
+  background: #fff;
+  flex: 2;
+  min-width: 310px;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  font-family: 'MiFuente', cursive;
+  transition: all 0.3s ease; /* Transición suave para animación */
+  height: auto;
+  min-height: 150px;  
+  overflow: visible; 
+}
+
+/* Aumentar tamaño de tarjeta grande */
+
+.tarjeta-descripcion.grande {
+  flex: 4;
+  min-width: 400px;
+  max-width: 850px;
+  width: 600px;
+  height: 460px;
+  padding: 40px 60px; /* 🔧 Reducido para subir contenido */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  background: #fff;
+    /* Agrega o ajusta estas líneas */
+  min-height: 450px;   /* aumenta el alto mínimo */
+  height: auto;        /* permite que crezca con el contenido */
+  transition: all 0.3s ease; /* suaviza el cambio si hay animaciones */
+}
+
+
+.tarjeta-descripcion h3 {
+  font-size: 1.6rem;
+  color: #5a9838;
+  margin-bottom: 15px;
+  margin-top: 0; /* ✅ Esto elimina espacio superior innecesario */
+}
+
+.tarjeta-descripcion p {
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.6;
+  margin: 0;
+}
+.texto-servicios-global {
+  text-align: center;
+  margin-bottom: 40px;
+  margin-top: 10px;
+}
+
+.texto-servicios-global h2 {
+  font-size: 2.5rem;
+  color: #5a9838;
+}
+
+.texto-servicios-global p {
+  font-size: 1.2rem;
+  color: #3c3c3c;
+  margin-top: 10px;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInText 0.6s forwards;
+}
+
+@keyframes fadeInText {
+  to {
+    opacity: 1;
+  }
+}
+.imagen-servicio {
+  width: 100%;
+  max-width: 350px;
+  max-height: 260px;
+  object-fit: contain;
+  margin: 1px 0;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+.tarjeta-descripcion.grande {
+  flex: 4;
+  min-width: 400px;
+  padding: 100px 60px;
+  min-height: 420px; /* Ajuste extra para acomodar imagen + texto */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+   /* Agrega esto o ajústalo si ya existe */
+  padding-top: 40px; /* o menos si ya lo tienes alto */
+  /* También puedes usar esto para subirlo más */
+}
+.reels-section {
+  position: relative;
+  background: linear-gradient(to bottom, #e5fde3, #ffffff);
+  color: #222;
+  padding: 60px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.reels-content h2 {
+  font-family: 'MiFuente', cursive;
+  font-size: 2.5rem;
+  color: #5a9838;
+  margin-bottom: 10px;
+}
+
+.reels-content p {
+  font-family: 'MiFuente', cursive;
+  font-size: 1.1rem;
+  color: #4a4a4a;
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.reel-wrapper {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  max-width: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  max-width: 540px;
+  margin: 0 auto;  
+  height: 700px; /* Ajusta este valor según necesites */
+}
+.instagram-media {
+  min-height: 620px !important;
+  max-width: 366px !important; /* Igual que reel-wrapper */
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.fondo-degradado {
+  height: 130vh; /* Más alto que la pantalla */
+  background: linear-gradient(to bottom, #b5fdb2, #e5fde3);
+  color: #222;
+  min-height: 100vh; /* ocupa al menos toda la altura de la pantalla */
+  padding-top: 10px;
+  padding-bottom: 400px;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* Sección Formulario */
+.seccion-formulario {
+  background: white; /* similar al resto */
+  color: #1bab25;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  font-family: 'MiFuente', cursive;
+}
+
+
+
+.contenedor-formulario {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  z-index: 2;
+  background-color: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0; /* para animación inicial */
+}
+
+/* Título */
+.contenedor-formulario h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #5a9838;
+}
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+label {
+  font-weight: 600;
+  text-align: left;
+  color: #444;
+  transition: transform 0.2s ease;
+}
+
+input, textarea, select {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #f5f5f5; /* gris claro */
+  color: #516953;
+  font-family: 'MiFuente', cursive;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(90, 152, 56, 0.4);
+  transform: scale(1.01);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Botón */
+button {
+  background-color: #5a9838;
+  color: white;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 1rem;
+  font-family: 'MiFuente', cursive;
+  border: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #13bb5c;
+  transform: scale(1.03);
+}
+
+/* Animación entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* NAVBAR GENERAL */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 12px 0;
+  transition: none; /* 👈 evita cualquier transición que la haga "moverse" */
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Estilo para el enlace activo */
+.navbar ul li a.active {
+   background-color: #13bb5c;
+  color: white;
+  border-radius: 10px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  transform: scale(1.05);
+}
+.barra-superior a.active {
+  position: relative;
+  color: #1b5e20;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.barra-superior a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #13bb5c;
+  border-radius: 2px;
+  animation: subrayado 0.3s ease forwards;
+}
+
+/* Animación del subrayado */
+@keyframes subrayado {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+.mensaje-exito {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgb(49, 49, 49);
+  padding: 25px 45px;
+  border-radius: 20px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Cuando se activa */
+.mensaje-exito.mostrar {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+.seccion-final {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.mensaje-final {
+  font-size: 1.3rem;
+  font-family: 'MiFuente', cursive;
+  color: #2f4033;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.redes-final {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.icono-red {
+  font-size: 2.1rem;
+  color: #5a9838;
+  text-decoration: none;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.icono-red:hover {
+  transform: scale(1.6);
+  color: #0da84d;
+}
+.imagen-seccion.seccion-final {
+  margin-top: 300px; /* puedes ajustar el valor */
+}
+
+
+
+
+
+
